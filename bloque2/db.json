@@ -1,0 +1,45 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Stefano Joaquin Larriviere Rios",
+      "correo": "stefano.larriviere@example.com",
+      "matricula": "U23269230"
+    },
+    {
+      "id": 2,
+      "nombre": "Camila Torres",
+      "correo": "camila.torres@example.com"
+    },
+    {
+      "id": 3,
+      "nombre": "Diego Mendoza",
+      "correo": "diego.mendoza@example.com"
+    },
+    {
+      "id": 4,
+      "nombre": "Valentina Ruiz",
+      "correo": "valentina.ruiz@example.com"
+    },
+    {
+      "id": 5,
+      "nombre": "Mateo Salazar",
+      "correo": "mateo.salazar@example.com"
+    },
+    {
+      "id": 6,
+      "nombre": "Lucía Herrera",
+      "correo": "lucia.herrera@example.com"
+    },
+    {
+      "id": 7,
+      "nombre": "Bruno Vargas",
+      "correo": "bruno.vargas@example.com"
+    },
+    {
+      "id": 8,
+      "nombre": "Sofía Castro",
+      "correo": "sofia.castro@example.com"
+    }
+  ]
+}
