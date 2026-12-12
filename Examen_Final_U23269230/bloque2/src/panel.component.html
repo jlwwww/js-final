@@ -1,0 +1,117 @@
+<header>
+  <div class="wrap top">
+    <div class="marca"><img src="/voltio.svg" width="36" height="36" alt=""/>Voltio</div>
+    <nav aria-label="Principal">
+      <a aria-current="page" href="/"><svg aria-hidden="true"><use href="/iconos.svg#users"/></svg> Usuarios</a>
+      <a href="http://localhost:5173/"><svg aria-hidden="true"><use href="/iconos.svg#code"/></svg> Repositorios</a>
+    </nav>
+    <div class="perfil">
+      <span class="avatar tono0" aria-hidden="true">SL</span>
+      <div>{{ alumno.nombre }}<small>{{ alumno.matricula }}</small></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="etiqueta">Panel administrativo</span>
+      <h1>Gestión de usuarios</h1>
+      <p>Administra las cuentas de tu tienda de tecnología.</p>
+    </div>
+    <img src="/usuarios.svg" alt=""/>
+  </section>
+  <section class="tarjeta">
+    <div class="barra">
+      <h2>Directorio <span class="contador">{{ usuarios().length }}</span></h2>
+      <label class="campo">
+        <svg aria-hidden="true"><use href="/iconos.svg#search"/></svg>
+        <input type="search" aria-label="Buscar usuarios" placeholder="Buscar usuarios..."
+          [ngModel]="buscando()" (ngModelChange)="buscar($event)">
+      </label>
+      <button class="primario" [disabled]="cargando() || !!error()" (click)="abrir('Nuevo usuario')">
+        <svg aria-hidden="true"><use href="/iconos.svg#plus"/></svg> Nuevo usuario
+      </button>
+    </div>
+    @if (cargando()) {
+      <div class="mensaje" role="status">Cargando usuarios…</div>
+    } @else if (error()) {
+      <div class="mensaje" role="alert">{{ error() }} <button (click)="cargar()">Reintentar</button></div>
+    } @else if (filtrados().length === 0) {
+      <div class="mensaje" role="status">
+        @if (buscando()) {
+          Sin coincidencias. <button (click)="buscar('')">Limpiar búsqueda</button>
+        } @else { Aún no hay usuarios registrados. }
+      </div>
+    } @else {
+      <table aria-label="Directorio de usuarios">
+        <thead>
+          <tr><th>Usuario</th><th>Correo electrónico</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          @for (u of visibles(); track u.id) {
+            <tr>
+              <td>
+                <div class="persona">
+                  <span class="avatar tono{{ (u.id - 1) % 5 }}" aria-hidden="true">{{ iniciales(u) }}</span>
+                  <div>{{ u.nombre }}
+                    @if (u.matricula === alumno.matricula) { <span class="tu">Tú</span> }
+                    @if (u.matricula) { <small>{{ u.matricula }}</small> }
+                  </div>
+                </div>
+              </td>
+              <td class="correo">{{ u.correo }}</td>
+              <td>
+                <div class="acciones">
+                  <button title="Editar" [attr.aria-label]="'Editar a ' + u.nombre" (click)="abrir('Editar usuario', u)">
+                    <svg aria-hidden="true"><use href="/iconos.svg#edit"/></svg>
+                  </button>
+                  <button class="eliminar" (click)="abrir('Eliminar usuario', u)">
+                    <svg aria-hidden="true"><use href="/iconos.svg#trash"/></svg> Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <div class="pie">
+        <span>Mostrando {{ inicio() + 1 }}–{{ inicio() + visibles().length }} de {{ filtrados().length }}</span>
+        <div class="paginas">
+          <button aria-label="Anterior" [disabled]="pagina() === 1" (click)="pagina.set(pagina()-1)"><svg aria-hidden="true"><use href="/iconos.svg#prev"/></svg></button>
+          @for (n of paginas(); track n) {
+            <button [attr.aria-current]="n === pagina() ? 'page' : null" (click)="pagina.set(n)">{{ n }}</button>
+          }
+          <button aria-label="Siguiente" [disabled]="pagina() === paginas().length" (click)="pagina.set(pagina()+1)"><svg aria-hidden="true"><use href="/iconos.svg#next"/></svg></button>
+        </div>
+      </div>
+    }
+  </section>
+</main>
+<dialog #dialogo aria-labelledby="titulo" (cancel)="guardando() && $event.preventDefault()">
+  <form #form="ngForm" (ngSubmit)="form.valid && enviar()">
+    <div class="fila">
+      <h2 id="titulo">{{ accion }}</h2>
+      <button type="button" aria-label="Cerrar" [disabled]="guardando()" (click)="dialogo.close()"><svg aria-hidden="true"><use href="/iconos.svg#close"/></svg></button>
+    </div>
+    @if (accion === 'Eliminar usuario') {
+      <p>¿Quieres eliminar a <strong>{{ seleccionado?.nombre }}</strong> del directorio? Esta acción es permanente.</p>
+    } @else {
+      <label>Nombre completo
+        <input name="nombre" required pattern=".*\S.*" maxlength="90" [(ngModel)]="datos.nombre">
+      </label>
+      <label>Correo electrónico
+        <input name="correo" required type="email" email [(ngModel)]="datos.correo">
+      </label>
+      @if (form.invalid && form.dirty) {
+        <small>Escribe un nombre y un correo válido.</small>
+      }
+    }
+    @if (errorFormulario()) { <p role="alert">{{ errorFormulario() }}</p> }
+    <div class="acciones">
+      <button type="button" [disabled]="guardando()" (click)="dialogo.close()">Cancelar</button>
+      <button type="submit" [class]="accion === 'Eliminar usuario' ? 'peligro' : 'primario'" [disabled]="form.invalid || guardando()">
+        {{ guardando() ? 'Procesando…' : accion === 'Eliminar usuario' ? 'Eliminar' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</dialog>

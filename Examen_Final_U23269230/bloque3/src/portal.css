@@ -1,0 +1,31 @@
+.barra { border-bottom:1px solid var(--linea) }
+.resultados { display:grid; grid-template-columns:44% 1fr; overflow-wrap:anywhere }
+.lista { border-right:1px solid var(--linea) }
+.lista h3 { font-weight:500; font-size:14px; padding:17px 24px; color:var(--gris); background:#f7f9fb; border-bottom:1px solid var(--linea) }
+.lista strong { color:var(--tinta) }
+.repo { justify-content:flex-start; text-align:left; padding:14px 22px; width:100%; border:0; border-bottom:1px solid var(--linea); border-radius:0; height:auto; gap:12px; font-weight:600 }
+.repo small { margin:0 0 0 auto; font-size:11px }
+.repo svg { color:#678091 }
+.repo[aria-pressed=true] { background:#e4faf3; color:#056149; box-shadow:inset 3px 0 #07916c }
+.repo[aria-pressed=true] svg { color:inherit }
+.repo:focus-visible { outline-offset:-3px }
+.ficha { padding:32px }
+.ficha h3 { font-size:24px; letter-spacing:-.04em; margin:14px 0 8px }
+.ficha p { line-height:1.6; color:var(--gris) }
+dl { display:grid; grid-template-columns:1fr 1fr; margin:24px 0; border:1px solid var(--linea); border-radius:14px; background:#f8fafc }
+dl div { padding:18px }
+dl div:nth-child(2) { border-left:1px solid var(--linea) }
+dl div:last-child { grid-column:1/-1; border-top:1px solid var(--linea) }
+dt { display:flex; align-items:center; gap:8px; color:var(--gris); font-size:13px }
+dt svg { color:var(--verde) }
+dd { margin:8px 0 0; font-weight:680; font-size:22px; letter-spacing:-.03em }
+time { font-size:17px; font-weight:600 }
+@media(max-width:760px) {
+  .barra h2 { width:100% }
+  .campo { width:auto; flex:1 }
+  .resultados { display:block }
+  .lista { border-right:0; border-bottom:1px solid var(--linea); max-height:300px; overflow-y:auto }
+  .ficha { padding:22px 18px }
+  .ficha h3 { font-size:21px }
+  .repo { padding:12px 15px }
+}
